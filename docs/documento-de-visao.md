@@ -8,6 +8,11 @@
 |Data   |30/10/2026                   |
 |Versão |1.0                          |
 
+## 1.1 Definições e Siglas
+|Sigla |Definição                    |
+|------|-----------------------------|
+|CLI   |Interface de Linha de Comando|
+
 # 2.  Objetivo
 Este projeto tem como objetivo demonstrar um sistema de folha de pagamento de nome fictício "Simplei Gerencial" para servir de base para desenvolvedores que busquem criar seu próprio.
 # 3. Escopo

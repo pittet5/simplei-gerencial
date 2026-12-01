@@ -1,6 +1,24 @@
-import sqlite3
+"""Conexão com banco de dados PostgreSQL e inicialização do esquema."""
 
-def conectar_banco_dados(nome_do_banco:str) -> sqlite3.Connection:
+from sqlalchemy.orm import Session
 
-    return sqlite3.connect(fr"src\06_Banco_Dados\{nome_do_banco}.db")
+from . import models, repositories
+from .database import engine, SessionLocal, Base
 
+
+def init_db(seed: bool = True) -> None:
+    """Cria todas as tabelas e, opcionalmente, semeia o domínio inicial 'Pedrolingo'."""
+    Base.metadata.create_all(bind=engine)
+    if seed:
+        db = SessionLocal()
+        try:
+            if not repositories.buscar_dominio_por_nome(db, "Pedrolingo"):
+                repositories.criar_dominio(
+                    db, nome="Pedrolingo", admin_login="pedro@gmail.com", admin_senha="batata25"
+                )
+        finally:
+            db.close()
+
+
+def get_db() -> Session:
+    return SessionLocal()

@@ -4,6 +4,16 @@ Este documento especifica os requisitos do Simplei Gerencial, fornecendo aos des
 para o projeto e implementação, assim como para a realização dos testes e homologação do sistema.
 ## 1.2 Escopo
 Este documento descreve os requisitos funcionais e não-funcionais relacionados ao projeto Simplei Gerencial.
+
+## 1.3 Definições e Siglas
+|Sigla |Definição                    |
+|------|-----------------------------|
+|ERS   |Especificação de Requisitos de Software|
+|RF    |Requisito Funcional          |
+|RN    |Regra de Negócio             |
+|RNF   |Requisito Não Funcional      |
+|CLI   |Interface de Linha de Comando|
+|CRUD  |Create, Read, Update, Delete |
 # 2 Descrição do Sistema
 Um sistema de folha de pagamento que permite o cadastro, gerenciamento e cálculo dos salários de colaboradores de diferentes categorias, gerando relatórios individuais e consolidados da folha de pagamento.
 # 3 Requisitos Funcionais

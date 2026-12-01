@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simplei-gerencial"
+version = "0.1.0"
+description = "Sistema de folha de pagamento CLI para fins acadêmicos"
+requires-python = ">=3.10"
+dependencies = [
+    "email_validator>=2.0.0",
+    "bcrypt>=4.1.0",
+    "cryptography>=41.0.0",
+    "pandas>=1.5.0",
+    "keyboard>=0.13.5",
+    "sqlalchemy>=2.0.0",
+    "psycopg2-binary>=2.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[project.scripts]
+simger = "simger.__main__:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=simger --cov-report=term-missing --cov-fail-under=80"
+
+[tool.coverage.run]
+source = ["simger"]
+omit = ["simger/__main__.py"]
